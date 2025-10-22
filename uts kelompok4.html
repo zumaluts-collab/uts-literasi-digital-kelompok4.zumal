@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Agribisnis — Program Studi</title>
+<style>
+/* ===========================
+   STYLE: warna hijau agribisnis
+   Single-file CSS
+   =========================== */
+:root{
+  --green-700:#1b5e20;
+  --green-600:#2e7d32;
+  --green-500:#3aa066;
+  --green-300:#a7e0a7;
+  --bg:#f4fff4;
+  --card:#ffffff;
+  --muted:#5b6b57;
+  --glass: rgba(255,255,255,0.85);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:var(--green-700);background:var(--bg);scroll-behavior:smooth}
+body.dark{background:#071021;color:#dbeafe}
+body.dark a{color:#bfe6d1}
+
+/* SPLASH */
+#splash{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--green-600),var(--green-500));color:white;
+  z-index:9999;transition:opacity .6s ease;flex-direction:column;
+}
+#splash.hidden{opacity:0;pointer-events:none}
+
+/* HEADER / NAV */
+.header{
+  position:sticky;top:0;z-index:900;background:var(--glass);backdrop-filter: blur(6px);
+  display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(0,0,0,0.05)
+}
+.logo-brand{display:flex;gap:12px;align-items:center}
+.logo-brand img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.brand-text{line-height:1}
+.brand-title{font-weight:800}
+.brand-sub{font-size:12px;color:var(--muted)}
+.nav{display:flex;gap:10px;align-items:center}
+.nav a{color:var(--green-700);text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600}
+.nav a:hover{background:rgba(46,125,50,0.08);color:var(--green-600)}
+.toggle-btn{background:transparent;border:0;font-size:18px;cursor:pointer;padding:6px;border-radius:8px}
+.hamburger{display:none; border:0; background:transparent; font-size:24px; cursor:pointer;}
+
+/* HERO */
+.hero{
+  min-height:62vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(180deg, rgba(46,125,50,.96), rgba(102,187,106,.92));
+  color:white;padding:72px 18px;
+}
+.hero .hero-inner{max-width:980px}
+.hero h1{font-size:34px;margin:0 0 12px;line-height:1.02}
+.hero p{margin:0 0 18px;font-size:18px;opacity:.95}
+.hero .logo-hero{width:110px;height:110px;border-radius:16px;object-fit:cover;margin:auto 0 16px;box-shadow:0 12px 40px rgba(0,0,0,0.18);background:rgba(255,255,255,0.06)}
+
+/* CONTAINER & SECTIONS */
+.container{max-width:1100px;margin:0 auto;padding:48px 20px}
+.section{padding:24px 0}
+.section-title{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.section-title h2{margin:0;color:var(--green-600)}
+
+/* VISI & MISI */
+.visi-box{display:flex;gap:20px;flex-wrap:wrap}
+.box{flex:1;min-width:260px;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+
+/* DOSEN CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.06);transition:transform .28s ease,box-shadow .28s ease;text-align:center}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.12)}
+.card img{width:120px;height:120px;border-radius:12px;object-fit:cover;margin-bottom:10px}
+
+/* KURIKULUM TABLE */
+.table{width:100%;border-collapse:collapse;background:transparent}
+.table th,.table td{padding:12px 14px;border-bottom:1px solid rgba(0,0,0,0.06);text-align:left}
+.table th{background:linear-gradient(90deg,#f7fff7,#eefaf0);color:var(--green-600);font-weight:700}
+.table tr:hover td{background:rgba(46,125,50,0.03)}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.gallery-grid img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.06);transition:transform .22s}
+.gallery-grid img:hover{transform:scale(1.03);}
+
+/* LIGHTBOX */
+#lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.78);z-index:9998;padding:20px}
+#lightbox img{max-width:100%;max-height:90vh;border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+#lightbox .close-btn{position:absolute;top:24px;right:24px;color:white;font-size:24px;background:transparent;border:0;cursor:pointer}
+
+/* CONTACT FORM */
+.form{max-width:640px;margin-top:12px;display:flex;flex-direction:column;gap:10px}
+.input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);font-size:15px}
+.btn-send{background:var(--green-600);color:white;padding:12px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+
+/* FOOTER */
+footer{padding:20px;text-align:center;background:linear-gradient(90deg,var(--green-600),var(--green-400));color:white;margin-top:36px;border-top-left-radius:8px;border-top-right-radius:8px}
+
+/* FADE-IN UTIL */
+.fade{opacity:0;transform:translateY(20px);transition:all .6s ease-out}
+.fade.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media (max-width:840px){
+  .nav{display:none;flex-direction:column;position:absolute;top:72px;left:0;right:0;padding:12px;background:rgba(244,255,244,0.98)}
+  .hamburger{display:block}
+  .logo-brand img{width:40px;height:40px}
+  .hero{padding:48px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============= SPLASH ============= -->
+<div id="splash" role="status" aria-live="polite">
+  <div style="text-align:center">
+    <div style="font-size:30px;font-weight:800;letter-spacing:1px">AGRIBISNIS</div>
+    <small style="opacity:.95;margin-top:8px">Growing the Future</small>
+  </div>
+</div>
+
+<!-- ============= HEADER / NAV ============= -->
+<header class="header" role="banner">
+  <div class="logo-brand" aria-hidden="false">
+    <!-- GANTI LOGO NAVBAR: taruh file 'logo1.png' di folder yang sama -->
+    <img src="LOGO UIN.JPG" alt="LOGO UIN.JPG (ganti file logo1.png)">
+    <div class="brand-text">
+      <div class="brand-title">Program Studi Agribisnis</div>
+      <div class="brand-sub">Fakultas Sains dan teknologi</div>
+    </div>
+  </div>
+
+  <nav id="nav" class="nav" aria-label="Main navigation">
+    <a href="#home">Beranda</a>
+    <a href="#visi">Visi & Misi</a>
+    <a href="#dosen">Dosen</a>
+    <a href="#kurikulum">Kurikulum</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#kontak">Kontak</a>
+    <button id="darkToggle" class="toggle-btn" aria-pressed="false" title="Toggle dark mode">🌙</button>
+  </nav>
+
+  <button id="hamburger" class="hamburger" aria-label="Open menu">☰</button>
+</header>
+
+<!-- ============= HERO (logo2 di sini) ============= -->
+<section id="home" class="hero" role="region" aria-label="Beranda">
+  <div class="hero-inner">
+    <!-- GANTI LOGO HERO: taruh file 'logo2.png' di folder yang sama -->
+    <img class="hmj.jpg" src="hmj.JPG" alt="Logo Besar (ganti file logo2.png)">
+    <h1>Program Studi Agribisnis</h1>
+    <p>Membangun ketahanan pangan melalui inovasi agribisnis modern dan berkelanjutan.</p>
+    <a class="cta" href="#visi" style="display:inline-block;margin-top:12px;padding:10px 16px;border-radius:10px;background:white;color:var(--green-600);font-weight:700;text-decoration:none">Pelajari Visi & Misi</a>
+  </div>
+</section>
+
+<!-- ============= MAIN CONTENT ============= -->
+<main class="container">
+
+  <!-- Visi & Misi -->
+  <section id="visi" class="section fade" aria-labelledby="visi-title">
+    <div class="section-title"><h2 id="visi-title">Visi & Misi</h2></div>
+    <div class="visi-box">
+      <div class="box">
+        <h3>Visi</h3>
+        <p>Menjadi program studi unggul dalam pengembangan agribisnis yang inovatif, berkelanjutan, dan berdaya saing global.</p>
+      </div>
+      <div class="box">
+        <h3>Misi</h3>
+        <ol>
+          <li>Menyelenggarakan pendidikan berkualitas yang mengintegrasikan ilmu, teknologi, dan etika agribisnis.</li>
+          <li>Mendorong penelitian dan inovasi yang relevan untuk sektor pertanian dan pangan.</li>
+          <li>Melakukan pengabdian masyarakat untuk meningkatkan kesejahteraan petani dan pelaku agribisnis.</li>
+          <li>Mempersiapkan lulusan yang kompeten, berjiwa enterpreneurship, dan bertanggung jawab.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dosen (9 slot) -->
+  <section id="dosen" class="section fade" aria-labelledby="dosen-title">
+    <div class="section-title"><h2 id="dosen-title">Struktur Organisasi & Dosen</h2></div>
+    <div class="grid" role="list">
+      <!-- NOTE: Ganti gambar dosenX.jpg (X=1..8) dan teks nama sesuai data -->
+      <div class="card" role="listitem">
+        <img src="dosen1.jpg" alt="Dosen1.jpg (ganti file dosen1.jpg)">
+        <h3>Rizki Adi Puspita Sari M.M.</h3>
+        <p style="color:var(--muted)">Ketua Program Studi — Agribisnis</p>
+      </div>
+      <div class="card" role="listitem">
+        <img src="dosen2.jpg" alt="Dosen2.jpg(ganti file dosen2.jpg)">
+        <h3>Dr. Nunuk Adiarni MM</h3>
+        <p style="color:var(--muted)">Dosen  — Dasar komunikasi AGRIBISNIS</p>
+      </div>
+      <div class="card" role="listitem">
+        <img src="dosen3.jpg" alt=" (ganti file dosen3.jpg)">
+        <h3>Ir. Armaeni Dwi Humaerah, M. S</h3>
+        <p style="color:var(--muted)">Dosen — Pengantar ilmu pertanian</p>
+      </div>
+      <div class="card" role="listitem">
+        <img src="DOSEN4.jpg" alt="Dosen 4 (ganti file dosen4.jpg)">
+        <h3>Dr. Fahriany, M. Pd</h3>
+        <p style="color:var(--muted)">Dosen — Bahasa inggris</p>
+      </div>
+      <div class="card" role="listitem">
+        <img src="DOSEN5.jpg" alt="Dosen 5 (ganti file dosen5.jpg)">
+        <h3>Dadang Nuryaman, MA</h3>
+        <p style="color:var(--muted)">Dosen — Praktek qiraah dan ibadah</p>
+      </div>
+      <div class="card" role="listitem">
+        <img src="dosen6.jpg" alt="Dosen 6 (ganti file dosen6.jpg)">
+        <h3> Dr. Tien Rohmatin, MA</h3>
+        <p style="color:var(--muted)">Dosen — studi islam</p>
+      </div>
+      <div class="card" role="listitem">
+        <img src="dosen7.jpg" alt="Dosen 7 (ganti file dosen7.jpg)">
+        <h3>Hendra Bayu Suseno, M. Kom </h3>
+        <p style="color:var(--muted)">Dosen — Literasi digital</p>
+      </div>
+      <div class="card" role="listitem">
+        <img src="dosen8.jpg" alt="Dosen 8 (ganti file dosen8.jpg)">
+        <h3>Agustin Senjayani, M. Si</h3>
+        <p style="color:var(--muted)">Dosen — pendidikan kewarganegaraan</p>
+      </div>
+	  <div class="card" role="listitem">
+        <img src="dosen9.jpg" alt="Dosen 6 (ganti file dosen6.jpg)">
+        <h3>Prof. Achmad Tjachja Nughraha, M. P</h3>
+        <p style="color:var(--muted)">Dosen — Pengantar ilmu ekonomi</p>
+    </div>
+  </section>
+
+  <!-- Kurikulum -->
+  <section id="kurikulum" class="section fade" aria-labelledby="kurikulum-title">
+    <div class="section-title"><h2 id="kurikulum-title">Kurikulum</h2></div>
+    <p></p>
+    <table class="table" aria-describedby="kurikulum">
+      <thead>
+        <tr><th>Semester</th><th>Kode</th><th>Nama Mata Kuliah</th><th>SKS</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>AGB101</td><td>ILMU PENGANTAR EKONOMI</td><td>3</td></tr>
+        <tr><td>1</td><td>AGB102</td><td>Dasar KOMUNIKASI AGRIBISNIS</td><td>3</td></tr>
+        <tr><td>1</td><td>AGB103</td><td>ILMU PENGANTAR pertanian</td><td>3</td></tr>
+        <tr><td>1</td><td>AGB104</td><td>LITERASI DIGITAL</td><td>2</td></tr>
+		<tr><td>1</td><td>AGB105</td><td>BAHASA INGGRIS</td><td>2</td></tr>
+		<tr><td>1</td><td>AGB106</td><td>PENDIDIKAN KEWARNEGARAAN</td><td>2</td></tr>
+		<tr><td>1</td><td>AGB107</td><td>PRAKTEK QIRAAH DAN IBADAH</td><td>2</td></tr>
+		<tr><td>1</td><td>AGB108</td><td>STUDI ISLAM</td><td>2</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Galeri (8 slot) -->
+  <section id="galeri" class="section fade" aria-labelledby="galeri-title">
+    <div class="section-title"><h2 id="galeri-title">Galeri Kegiatan</h2></div>
+    <div class="gallery-grid" aria-live="polite">
+      <!-- GANTI gambar galeri1.jpg .. galeri8.jpg -->
+      <img src="doc1.jpg" alt="doc1 (ganti galeri1.jpg)" data-large="galeri1.jpg">
+      <img src="galeri2.jpg" alt="Galeri 2 (ganti galeri2.jpg)" data-large="galeri2.jpg">
+      <img src="galeri3.jpg" alt="Galeri 3 (ganti galeri3.jpg)" data-large="galeri3.jpg">
+      <img src="galeri4.jpg" alt="Galeri 4 (ganti galeri4.jpg)" data-large="galeri4.jpg">
+      <img src="galeri5.jpg" alt="galeri11(ganti galeri5.jpg)" data-large="galeri5.jpg">
+      <img src="galeri6.jpg" alt="Galeri 6 (ganti galeri6.jpg)" data-large="galeri6.jpg">
+      <img src="galeri7.jpg" alt="Galeri 7 (ganti galeri7.jpg)" data-large="galeri7.jpg">
+      <img src="galeri8.jpg" alt="Galeri 8 (ganti galeri8.jpg)" data-large="galeri8.jpg">
+    </div>
+  </section>
+
+  <!-- Kontak -->
+  <section id="kontak" class="section fade" aria-labelledby="kontak-title">
+    <div class="section-title"><h2 id="kontak-title">Kontak</h2></div>
+    <p>Isi form berikut untuk menghubungi Program Studi (form hanya simulasi):</p>
+    <form class="form" onsubmit="event.preventDefault(); alert('Terima kasih! Pesan Anda telah dikirim (simulasi).')">
+      <input class="input" type="text" placeholder="Nama" required>
+      <input class="input" type="email" placeholder="Email" required>
+      <textarea class="input" rows="5" placeholder="Pesan" required></textarea>
+      <button class="btn-send" type="submit">Kirim</button>
+    </form>
+  </section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" aria-hidden="true" role="dialog">
+  <button class="close-btn" aria-label="Tutup" onclick="closeLightbox()">✕</button>
+  <img src="" alt="Preview">
+</div>
+
+<!-- FOOTER -->
+<footer>
+  &copy; 2025 Program Studi Agribisnis — Fakultas Pertanian • Sosial: @agribisnis_official
+</footer>
+
+<!-- ===========================
+     Inline JS (single file)
+     =========================== -->
+<script>
+/* SPLASH */
+document.addEventListener('DOMContentLoaded', ()=> {
+  const splash = document.getElementById('splash');
+  setTimeout(()=> {
+    splash.classList.add('hidden');
+    setTimeout(()=> splash.style.display='none', 700);
+  }, 900);
+
+  // init fade-in observer
+  const faders = document.querySelectorAll('.fade');
+  const observerOptions = { threshold: 0.18 };
+  const observer = new IntersectionObserver((entries, obs)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+  faders.forEach(f => observer.observe(f));
+});
+
+/* NAV - hamburger for mobile */
+const hamburger = document.getElementById('hamburger');
+hamburger && hamburger.addEventListener('click', ()=>{
+  const nav = document.getElementById('nav');
+  if(!nav) return;
+  if(getComputedStyle(nav).display === 'flex' || nav.style.display === 'flex'){
+    nav.style.display = 'none';
+  } else {
+    nav.style.display = 'flex';
+    nav.style.flexDirection = 'column';
+  }
+});
+
+/* SMOOTH SCROLL & auto-close mobile nav */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+    if(window.innerWidth <= 840){
+      const nav = document.getElementById('nav');
+      if(nav) nav.style.display = 'none';
+    }
+  });
+});
+
+/* DARK MODE with localStorage persistence */
+const darkToggle = document.getElementById('darkToggle');
+const darkPref = localStorage.getItem('agribisnis-dark');
+if(darkPref === '1'){ document.body.classList.add('dark'); darkToggle.textContent = '☀'; darkToggle.setAttribute('aria-pressed','true'); }
+darkToggle && darkToggle.addEventListener('click', ()=>{
+  const isDark = document.body.classList.toggle('dark');
+  darkToggle.textContent = isDark ? '☀' : '🌙';
+  darkToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+  localStorage.setItem('agribisnis-dark', isDark ? '1' : '0');
+});
+
+/* LIGHTBOX gallery */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = lightbox && lightbox.querySelector('img');
+document.querySelectorAll('.gallery-grid img').forEach(img=>{
+  img.addEventListener('click', ()=>{
+    const src = img.getAttribute('data-large') || img.src;
+    if(lightbox && lightboxImg){
+      lightboxImg.src = src;
+      lightbox.style.display = 'flex';
+      lightbox.setAttribute('aria-hidden','false');
+    }
+  });
+});
+function closeLightbox(){
+  if(lightbox){
+    lightbox.style.display = 'none';
+    lightbox.setAttribute('aria-hidden','true');
+    if(lightbox.querySelector('img')) lightbox.querySelector('img').src = '';
+  }
+}
+document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeLightbox(); });
+
+/* Small parallax effect on hero: move background element (if exists) */
+window.addEventListener('scroll', ()=>{
+  // Example small parallax possible to extend
+  // (nothing specific required here)
+});
+
+/* Accessibility: focus trap or improvements can be added later */
+</script>
+
+<!-- ========== EDITING NOTES ==========
+ - To replace navbar logo: put your file named 'logo1.png' next to this HTML.
+ - To replace hero logo: put 'logo2.png' next to this HTML.
+ - Replace dosen photos: 'dosen1.jpg' ... 'dosen8.jpg'
+ - Replace galeri photos: 'galeri1.jpg' ... 'galeri8.jpg'
+ - Edit Visi & Misi, teks kurikulum, or nama dosen directly in the HTML.
+ - File is single HTML — no CSS/JS external files needed.
+====================================== -->
+
+</body>
+</html>
